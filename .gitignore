@@ -44,19 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Android and Gradle local build state
-/android/.gradle/
-/android/.kotlin/
-
-# Local-only launch helpers and machine-specific IDE paths
-open-android-studio.cmd
-run-pixel9.ps1
-START-ANDROID-STUDIO.txt
-.vscode/launch.json
-
-# Signing keys and local environment files
-/android/key.properties
-*.jks
-*.keystore
-.env
-.env.*
+# FVM Version Cache
+.fvm/

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:todo/add_tasks/add_task_view.dart';
 import 'package:todo/core/models/task_model.dart';
 import 'package:todo/core/services/hive_service.dart';
+import 'package:todo/features/add_tasks/add_task_view.dart';
 
 class TasksController extends GetxController {
   final HiveService _hive = Get.find<HiveService>();

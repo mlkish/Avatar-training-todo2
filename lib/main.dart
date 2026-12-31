@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:todo/core/routes/routes.dart';
 import 'package:todo/core/services/hive_service.dart';
-import 'package:todo/tasks/tasks_view.dart';
+import 'package:todo/features/register/presentation/view/register_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GetMaterialApp(title: 'ToDo App', home: TasksView());
+    return GetMaterialApp(
+      title: 'ToDo App',
+      home: RegisterView(),
+      onGenerateRoute: RouteGenerator.getRoute,
+      initialRoute: Routes.login,
+    );
   }
 }
+

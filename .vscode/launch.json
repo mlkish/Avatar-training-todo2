@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "program": "lib/main.dart",
+      "request": "launch",
+      "env": {
+        "TMP": "D:\\FlutterWork\\temp",
+        "TEMP": "D:\\FlutterWork\\temp",
+        "PUB_CACHE": "D:\\FlutterWork\\pub-cache",
+        "GRADLE_USER_HOME": "D:\\FlutterWork\\gradle"
+      },
+      "type": "dart",
+      "name": "Flutter (select Pixel 9)"
+    }
+  ]
+}

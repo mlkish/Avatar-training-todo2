@@ -1,0 +1,7 @@
+1. Save your work and close every Android Studio window.
+2. Double-click open-android-studio.cmd in this folder.
+3. Open the Flutter project root if prompted.
+4. Select Pixel 9 in the device menu and press Run.
+
+Use this D: project folder for future edits.
+The original Downloads folder is a separate copy.

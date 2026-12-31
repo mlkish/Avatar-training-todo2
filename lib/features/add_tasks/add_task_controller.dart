@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:get/get.dart';
 import 'package:todo/core/models/task_model.dart';
+import 'package:todo/core/resources/manager_strings.dart';
 import 'package:todo/core/services/hive_service.dart';
 
 class AddTaskController extends GetxController {
@@ -17,6 +18,7 @@ class AddTaskController extends GetxController {
 
   DateTime? selectedDate;
   bool isSaving = false;
+
   bool get isEditing => task != null;
 
   void onSelectDateTime() {
@@ -32,43 +34,28 @@ class AddTaskController extends GetxController {
     );
   }
 
-  Future<void> saveTask() async {
-    final title = titleController.text.trim();
-    if (title.isEmpty) {
-      Get.snackbar("Title required", "Enter a task title.");
-      return;
-    }
+  Future<bool> addTask() async {
+    if (isSaving || titleController.text.trim().isEmpty) return false;
 
-    final updatedTask = TaskModel(
-      title: title,
+    final savedTask = TaskModel(
+      title: titleController.text.trim(),
       description: descController.text.trim(),
       dateTime: selectedDate,
     );
-    final existingTask = task;
-    await _runChange(
-      () => existingTask == null
-          ? _hive.addTask(updatedTask)
-          : _hive.updateTask(existingTask, updatedTask),
-    );
-  }
 
-  Future<void> deleteTask() async {
-    final existingTask = task;
-    if (existingTask == null) return;
-    await _runChange(() => _hive.deleteTask(existingTask));
-  }
-
-  Future<void> _runChange(Future<void> Function() change) async {
-    if (isSaving) return;
     isSaving = true;
     update();
     try {
-      await change();
-      if (!isClosed) Get.back(result: true);
-    } catch (_) {
-      if (!isClosed) {
-        Get.snackbar("Action failed", "Please try again.");
+      final existingTask = task;
+      if (existingTask == null) {
+        await _hive.addTask(savedTask);
+      } else {
+        await _hive.updateTask(existingTask, savedTask);
       }
+      return true;
+    } catch (_) {
+      Get.snackbar(ManagerStrings.actionFailed, ManagerStrings.pleaseTryAgain);
+      return false;
     } finally {
       isSaving = false;
       if (!isClosed) update();
