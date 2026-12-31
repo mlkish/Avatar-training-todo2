@@ -26,6 +26,7 @@ class RegisterController extends GetxController {
 
       print(result.token);
       print(result.userData.name);
+      Get.offNamed(Routes.login);
     } on DioException catch (e) {
       debugPrint("Error in register");
       debugPrint(e.response?.data.toString());
